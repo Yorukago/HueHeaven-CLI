@@ -7,8 +7,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -std=c11
 TARGET = huehaven
 OBJDIR = obj
-SRCS = main.c huehaven.c palettes.c
-HDRS = huehaven.h
+SRCS = main.c huehaven.c palettes.c config.c favorites.c export.c clipboard.c image.c
+HDRS = huehaven.h config.h favorites.h export.h clipboard.h image.h
 OBJS = $(SRCS:%.c=$(OBJDIR)/%.o)
 FORMAT_FILES = $(SRCS) $(HDRS)
 
@@ -19,7 +19,7 @@ $(OBJDIR):
 
 $(TARGET): $(OBJS)
 	@printf "$(PINK)✧･ﾟ: *✧･ﾟ:* Making $(TARGET)... *:･ﾟ✧*:･ﾟ✧$(RESET)\n"
-	@$(CC) $(CFLAGS) -o $@ $^
+	@$(CC) $(CFLAGS) -o $@ $^ -lm
 	@printf "$(LILAC)\033[3mSprinkling some magic dust...\033[0m $(RESET)\n"
 	@printf "$(BLUE)["
 	@for i in 1 2 3 4 5 6 7 8 9 10; do \
@@ -29,7 +29,7 @@ $(TARGET): $(OBJS)
 	@printf "] 100%%$(RESET)\n"
 	@printf "$(PINK)Build Complete! You can now run ./$(TARGET)$(RESET)\n"
 
-$(OBJDIR)/%.o: %.c huehaven.h | $(OBJDIR)
+$(OBJDIR)/%.o: %.c $(HDRS) | $(OBJDIR)
 	@printf "$(BLUE)Compiling $<...$(RESET)\n"
 	@$(CC) $(CFLAGS) -c $< -o $@
 

@@ -19,7 +19,19 @@ void print_color_swatch(const Palette *p)
     printf("\n");
 }
 
-void print_color_codes_preview(const Palette *p) 
+void print_color_swatch_compact(const Palette *p)
+{
+    for (int i = 0; i < 5; i++)
+	{
+        if (p->type == PAL_RGB)
+            printf("\033[48;2;%d;%d;%dm  ", p->rgb_colors[i].r, p->rgb_colors[i].g, p->rgb_colors[i].b);
+        else
+            printf("%s\033[7m  \033[27m", p->ansi_codes[i]);
+    }
+    reset_color();
+}
+
+void print_color_codes_preview(const Palette *p)
 {
     for (int i = 0; i < 5; i++) 
 	{

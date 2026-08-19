@@ -1,6 +1,8 @@
 #ifndef HUEHAVEN_H
 # define HUEHAVEN_H
 
+# define HUEHAVEN_VERSION "0.1.0"
+
 # include <stdint.h>
 
 typedef struct
@@ -37,6 +39,7 @@ extern const Collection	collections[];
 extern const int		num_collections;
 
 void					print_color_swatch(const Palette *p);
+void					print_color_swatch_compact(const Palette *p);
 void					print_color_codes_preview(const Palette *p);
 void					print_spectrum_map(void);
 
